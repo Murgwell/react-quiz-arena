@@ -35,6 +35,7 @@ Bug 1: onClick={giveBonus()}
 Fix: Removed "()", It is now onClick={giveBonus}
 Bug 2: function NameField() inside PlayerCard
 Fix: Moved NameField above PlayerCard and passed name and setName as props
-Bug 3:
+Bug 3: setXp(xp + 1) in the loop only adds 1 because xp stays the same snapshot for the whole click
+Fix: Changed it to setXp((x) => x + 1)
 Bug 4:
 Bug 5:
