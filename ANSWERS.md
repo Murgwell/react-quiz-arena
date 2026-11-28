@@ -23,7 +23,8 @@ P7: B, because StrictMode runs useEffect twice in development, and without the c
 Actually: It is B, the timer counts down by 2 seconds every real second.
 P8: B, because each call to useLocalStorage creates its own independent useState, so updating one component's state and writing to localStorage does not update the other component's state.
 Actually: It is B, the first component shows the new score immediately, while the second component does not update until it remounts (or the page refreshes).
-P9:
+P9: C, because each of the 3 keystrokes updates name in FinishScreen and re-renders Leaderboard, and StrictMode calls Leaderboard twice per render in development (3 × 2 = 6).
+Actually: It is C, sorting was logged 6 times (twice for each letter typed).
 P10:
 
 ## Part C · Bug hunt
