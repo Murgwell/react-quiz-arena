@@ -11,7 +11,8 @@ P1: B, because StrictMode runs every effect one extra time
 Actually: It is B.
 P2: B, because question.json does not exist and it shows the next status which is an error.
 Actually: It is B.
-P3:
+P3: C, because it throws an error.
+Actually: It is C, the page goes blank and the console shows an error
 P4:
 P5:
 P6:
