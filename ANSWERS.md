@@ -31,7 +31,8 @@ Actually: It is B, the page goes blank and the console logs a TypeError about de
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: onClick={giveBonus()}
+Fix: Removed "()", It is now onClick={giveBonus}
 Bug 2:
 Bug 3:
 Bug 4:
