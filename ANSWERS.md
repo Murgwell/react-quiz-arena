@@ -7,8 +7,10 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
-P2:
+P1: B, because StrictMode runs every effect one extra time
+Actually: It is B.
+P2: B, because question.json does not exist and it shows the next status which is an error.
+Actually: It is B.
 P3:
 P4:
 P5:
