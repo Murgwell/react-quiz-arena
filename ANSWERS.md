@@ -39,4 +39,5 @@ Bug 3: setXp(xp + 1) in the loop only adds 1 because xp stays the same snapshot 
 Fix: Changed it to setXp((x) => x + 1)
 Bug 4: badges.push(...) mutates the same array, so React sees the same reference and doesn't re-render right away
 Fix: Changed it to setBadges([...badges, 'Badge ' + (badges.length + 1)])
-Bug 5:
+Bug 5: badges.length && (...) evaluates to 0 when empty, so React renders a lone 0
+Fix: Changed it to badges.length > 0 && (...)
