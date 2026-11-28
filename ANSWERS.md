@@ -13,7 +13,8 @@ P2: B, because question.json does not exist and it shows the next status which i
 Actually: It is B.
 P3: C, because it throws an error.
 Actually: It is C, the page goes blank and the console shows an error
-P4:
+P4: A, because "A string of HTML" is a wrong answer
+Actually: It is C, the option turns red, the right one turns green, and the other two fade
 P5:
 P6:
 P7:
