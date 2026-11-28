@@ -1,5 +1,6 @@
 import { useReducer, useEffect } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
+import { useLocalStorage } from './useLocalStorage.js'
 import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
 import StartScreen from './components/StartScreen.jsx'
@@ -11,6 +12,11 @@ import Timer from './components/Timer.jsx'
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
   const { questions, status, index, answer, points, secondsLeft } = state
+  const [scores, setScores] = useLocalStorage('leaderboard', [])
+ 
+  function handleSave(name, points) {
+    setScores([...scores, { id: Date.now(), name, points }])
+  }
 
   useEffect(() => {
     let ignore = false
@@ -64,6 +70,8 @@ function App() {
             points={points}
             maxPoints={questions.length * 10}
             timeUp={secondsLeft === 0}
+            scores={scores}
+            onSave={handleSave}
             dispatch={dispatch}
           />
         )}

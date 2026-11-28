@@ -17,11 +17,12 @@ P4: A, because "A string of HTML" is a wrong answer
 Actually: It is C, the option turns red, the right one turns green, and the other two fade
 P5: B, because nextRef.current is null
 Actually: The next button renders on screen without focus, and the browser console logs Uncaught TypeError: Cannot read properties of null (reading 'focus')
-P6: P6: B, because App only renders <Timer> while status === 'active'. When status becomes 'finished', <Timer> unmounts and React runs its useEffect cleanup (() => clearInterval(id)).
-Actually: It is B — when the quiz finishes, the timer disappears, the FinishScreen renders, and the interval stops firing.
-P7: P7: B, because StrictMode runs useEffect twice in development, and without the cleanup to clear the first interval, two intervals run at once and each dispatches tick every second.
-Actually: It is B — the timer counts down by 2 seconds every real second.
-P8:
+P6: B, because App only renders <Timer> while status === 'active'. When status becomes 'finished', <Timer> unmounts and React runs its useEffect cleanup (() => clearInterval(id)).
+Actually: It is B, when the quiz finishes, the timer disappears, the FinishScreen renders, and the interval stops firing.
+P7: B, because StrictMode runs useEffect twice in development, and without the cleanup to clear the first interval, two intervals run at once and each dispatches tick every second.
+Actually: It is B, the timer counts down by 2 seconds every real second.
+P8: B, because each call to useLocalStorage creates its own independent useState, so updating one component's state and writing to localStorage does not update the other component's state.
+Actually: It is B, the first component shows the new score immediately, while the second component does not update until it remounts (or the page refreshes).
 P9:
 P10:
 
