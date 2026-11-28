@@ -15,7 +15,8 @@ P3: C, because it throws an error.
 Actually: It is C, the page goes blank and the console shows an error
 P4: A, because "A string of HTML" is a wrong answer
 Actually: It is C, the option turns red, the right one turns green, and the other two fade
-P5:
+P5: B, because nextRef.current is null
+Actually: The next button renders on screen without focus, and the browser console logs Uncaught TypeError: Cannot read properties of null (reading 'focus')
 P6:
 P7:
 P8:
