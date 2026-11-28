@@ -33,7 +33,8 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: onClick={giveBonus()}
 Fix: Removed "()", It is now onClick={giveBonus}
-Bug 2:
+Bug 2: function NameField() inside PlayerCard
+Fix: Moved NameField above PlayerCard and passed name and setName as props
 Bug 3:
 Bug 4:
 Bug 5:
