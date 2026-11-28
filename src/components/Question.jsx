@@ -8,9 +8,9 @@ function optionClass(i, answer, correct) {
   return 'border-stone-200 opacity-50'
 }
 
-function Question({ question, answer, isLast, dispatch }) {
+function Question({ question, answer, isLast, hidden, fiftyUsed, dispatch }) {
   const nextRef = useRef(null)
- 
+
   useEffect(() => {
     if (answer !== null) nextRef.current.focus()
   }, [answer])
@@ -18,13 +18,13 @@ function Question({ question, answer, isLast, dispatch }) {
   useEffect(() => {
     function handleKey(e) {
       const n = Number(e.key)
-      if (answer === null && n >= 1 && n <= 4) {
+      if (answer === null && n >= 1 && n <= 4 && !hidden.includes(n - 1)) {
         dispatch({ type: 'answer', option: n - 1 })
       }
     }
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
-  }, [answer, dispatch])
+  }, [answer, hidden, dispatch])
  
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
@@ -35,21 +35,35 @@ function Question({ question, answer, isLast, dispatch }) {
       </p>
       <h2 className="mb-5 text-xl font-semibold">{question.question}</h2>
       <div className="flex flex-col gap-3">
-        {question.options.map((option, i) => (
+        {question.options.map(
+          (option, i) =>
+            !hidden.includes(i) && (
+              <button
+                key={option}
+                type="button"
+                disabled={answer !== null}
+                onClick={() => dispatch({ type: 'answer', option: i })}
+                className={
+                  'rounded-lg border-2 px-4 py-3 text-left ' +
+                  optionClass(i, answer, question.answer)
+                }
+              >
+                <span className="mr-2 font-semibold text-stone-400">
+                  {i + 1}.
+                </span>
+                {option}
+              </button>
+            ),
+        )}
+        {answer === null && !fiftyUsed && (
           <button
-            key={option}
             type="button"
-            disabled={answer !== null}
-            onClick={() => dispatch({ type: 'answer', option: i })}
-            className={
-              'rounded-lg border-2 px-4 py-3 text-left ' +
-              optionClass(i, answer, question.answer)
-            }
+            onClick={() => dispatch({ type: 'fifty' })}
+            className="mt-2 w-full cursor-pointer rounded-lg border-2 border-amber-500 py-2 font-semibold text-amber-700 hover:bg-amber-50"
           >
-            <span className="mr-2 font-semibold text-stone-400">{i + 1}.</span>
-            {option}
+            Use 50/50
           </button>
-        ))}
+        )}
         {answer !== null && (
         <button
           ref={nextRef}
