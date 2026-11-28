@@ -25,7 +25,8 @@ P8: B, because each call to useLocalStorage creates its own independent useState
 Actually: It is B, the first component shows the new score immediately, while the second component does not update until it remounts (or the page refreshes).
 P9: C, because each of the 3 keystrokes updates name in FinishScreen and re-renders Leaderboard, and StrictMode calls Leaderboard twice per render in development (3 × 2 = 6).
 Actually: It is C, sorting was logged 6 times (twice for each letter typed).
-P10:
+P10: B, because outside the provider useContext(SettingsContext) returns the default value null, so destructuring { difficulty } throws a TypeError and crashes the render.
+Actually: It is B, the page goes blank and the console logs a TypeError about destructuring/reading difficulty of null.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
